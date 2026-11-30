@@ -1,0 +1,8 @@
+# Sao chép thành settings.local.toml (không bắt buộc).
+# Đường dẫn Windows tuyệt đối nên dùng dấu ngoặc đơn, ví dụ 'D:\Nonimake'.
+port = 8765
+demo_port = 8766
+data_dir = 'data/production'
+demo_data_dir = 'data/demo'
+# backup_dir = 'D:\Nonimake\backups'
+backup_hours = 24
