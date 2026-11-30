@@ -30,6 +30,10 @@ Vào **Sao lưu & phục hồi** để tạo bản theo tòa hoặc toàn hệ t
 2. Cài `backend/requirements-postgres.txt` trong môi trường Python. Cấu hình `DATABASE_URL` theo dạng `postgresql+psycopg://...` trong biến môi trường, thiết lập đường dẫn mới, rồi khởi động chế độ vận hành.
 3. Tạo quản trị viên tạm trên DB trống, nạp bản sao, phục hồi có xác nhận, đăng nhập lại bằng tài khoản trong bản sao và đối chiếu dữ liệu từng tòa. Giữ bản nguồn đến khi nghiệm thu.
 
+## Bản DEMO chạy trên web
+
+Mã nguồn bản dùng thử nằm trong [web-demo](web-demo/README.md). Thư mục này giữ giao diện, dữ liệu giả lập của tám tòa nhà và SQLite chạy trong trình duyệt. Chạy `npm ci`, `npm run build` và `npx vite preview` trong `web-demo/` để mở bản thử.
+
 ## Phát triển và kiểm thử
 
 ```bash
