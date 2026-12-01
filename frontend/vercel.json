@@ -1,6 +1,6 @@
 {
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://THAY-BANG-TEN-RENDER.onrender.com/api/:path*" },
+    { "source": "/api/:path*", "destination": "https://hst-management-app-w495.onrender.com/api/:path*" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }
