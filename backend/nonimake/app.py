@@ -37,6 +37,15 @@ FIELDS = {
 }
 
 
+def env_list(name: str) -> list[str]:
+    return [item.strip().rstrip("/") for item in os.getenv(name, "").split(",") if item.strip()]
+
+
+# Triển khai công khai (ví dụ Render + Vercel). Mặc định để trống: chỉ chạy loopback.
+ALLOWED_ORIGINS = env_list("NONIMAKE_ALLOWED_ORIGINS")
+EXTRA_HOSTS = env_list("NONIMAKE_ALLOWED_HOSTS") + env_list("RENDER_EXTERNAL_HOSTNAME")
+
+
 def create_app(data_dir: Path | None = None, url=None, *, test_mode=False, demo_mode=None, backup_dir: Path | None = None, automatic_hours: int | None = None):
     is_demo = os.getenv("NONIMAKE_DEMO") == "1" if demo_mode is None else demo_mode
     default_directory = ROOT / "data" / ("demo" if is_demo else "production")
@@ -96,7 +105,7 @@ def create_app(data_dir: Path | None = None, url=None, *, test_mode=False, demo_
         is_api = request.url.path.startswith("/api/")
         if is_api and request.method not in ("GET", "HEAD", "OPTIONS"):
             expected = f"{request.url.scheme}://{request.headers.get('host')}"
-            if request.headers.get("x-nonimake-request") != "1" or request.headers.get("origin", expected) != expected:
+            if request.headers.get("x-nonimake-request") != "1" or request.headers.get("origin", expected) not in (expected, *ALLOWED_ORIGINS):
                 return JSONResponse({"detail": "Nguồn yêu cầu không hợp lệ."}, status_code=403,
                                     headers={**SECURITY_HEADERS, "Cache-Control": "no-store"})
             excel_upload = request.url.path.startswith("/api/excel/") and request.url.path.endswith("/import")
@@ -118,7 +127,7 @@ def create_app(data_dir: Path | None = None, url=None, *, test_mode=False, demo_
         return response
 
     app.add_middleware(TrustedHostMiddleware,
-                       allowed_hosts=["127.0.0.1", "localhost", "[::1]"] + (["testserver"] if test_mode else []))
+                       allowed_hosts=["127.0.0.1", "localhost", "[::1]"] + (["testserver"] if test_mode else []) + EXTRA_HOSTS)
 
     @app.exception_handler(RequestValidationError)
     async def validation_error(request, error):

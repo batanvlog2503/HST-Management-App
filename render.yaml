@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: nonimake-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements-postgres.txt
+    startCommand: uvicorn nonimake.app:app --app-dir backend --host 0.0.0.0 --port $PORT --workers 1 --proxy-headers --forwarded-allow-ips "*"
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: NONIMAKE_DEMO
+        value: "0"
+      - key: DATABASE_URL
+        sync: false
+      - key: NONIMAKE_ALLOWED_ORIGINS
+        sync: false
