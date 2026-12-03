@@ -1,5 +1,9 @@
 # Nhật ký thay đổi
 
+## Chưa phát hành
+
+- Thêm công cụ `tools/hoa_don`: đọc một file Excel bảng tổng (mỗi hộ một dòng, mỗi khoản phí một cột) và xuất mỗi hộ một hóa đơn PDF có QR chuyển khoản. Chỉ in khoản lớn hơn 0, tự cộng tổng và ghi số tiền bằng chữ.
+
 ## 1.0.0 · 30/11/2026
 
 - Phát hành nền tảng cục bộ với dashboard tám tòa DEMO, bộ chọn và so sánh tòa, dữ liệu SQLite và hỗ trợ PostgreSQL.

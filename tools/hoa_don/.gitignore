@@ -1,0 +1,5 @@
+thanh_toan.local.toml
+*.local.toml
+qr*.png
+qr*.jpg
+pdf/

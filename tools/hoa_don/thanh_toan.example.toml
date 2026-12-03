@@ -1,0 +1,16 @@
+# Thông tin in trên hóa đơn. Sao chép file này thành `thanh_toan.local.toml`
+# (đã có trong .gitignore) rồi điền thông tin thật. Không commit file local
+# và ảnh QR thật vào Git.
+
+ten_du_an = "CHUNG CƯ HST"
+ban_quan_ly = "Ban Quản lý Chung cư HST"
+dia_chi = "Địa chỉ ban quản lý (cần bổ sung)"
+hotline = "(cần bổ sung)"
+
+chu_tai_khoan = "TEN CHU TAI KHOAN"
+so_tai_khoan = "0000000000"
+ngan_hang = "(cần bổ sung tên ngân hàng)"
+
+# Đường dẫn ảnh QR chuyển khoản dùng chung (PNG/JPG), tương đối theo file cấu hình.
+# Để trống -> in ô "QR MẪU" thay thế.
+anh_qr = ""
