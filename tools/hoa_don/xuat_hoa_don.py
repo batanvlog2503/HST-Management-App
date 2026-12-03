@@ -3,8 +3,8 @@
 Bảng tổng: mỗi hộ một dòng. Dòng tiêu đề chứa cột "Mã căn hộ" và "Chủ hộ"; mọi
 cột còn lại (trừ "Tổng" và "Ghi chú") được coi là một khoản phí, tính bằng VNĐ.
 Ô trống hoặc 0 nghĩa là hộ không dùng khoản đó và khoản đó không được in.
-Tổng tiền do script tự cộng. Kỳ thanh toán lấy từ ô cạnh nhãn "Kỳ thanh toán"
-phía trên tiêu đề, hoặc truyền bằng --ky.
+Tổng tiền do script tự cộng. Kỳ thanh toán lấy theo thứ tự: --ky, ô cạnh nhãn
+"Kỳ thanh toán" phía trên tiêu đề (nếu có), rồi tên file dạng ..._MM-YYYY.xlsx.
 
 Cách chạy:
     pip install openpyxl reportlab
@@ -106,7 +106,11 @@ def read_summary(path, period=None):
     if header_row is None:
         sys.exit(f"{path}: không tìm thấy dòng tiêu đề có cột 'Mã căn hộ'.")
     if not period:
-        sys.exit("Thiếu kỳ thanh toán: thêm ô 'Kỳ thanh toán' phía trên bảng hoặc chạy với --ky MM/YYYY.")
+        m = re.search(r"(\d{1,2})[-_.](\d{4})", os.path.basename(str(path)))
+        if m:
+            period = f"{int(m.group(1)):02d}/{m.group(2)}"
+    if not period:
+        sys.exit("Thiếu kỳ thanh toán: thêm ô 'Kỳ thanh toán' phía trên bảng đặt tên file dạng bang_tong_MM-YYYY.xlsx, hoặc chạy với --ky MM/YYYY.")
 
     code_col = owner_col = total_col = None
     fee_cols = []

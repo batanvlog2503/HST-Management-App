@@ -1,11 +1,14 @@
 """Tạo file Excel bảng tổng GIẢ (dữ liệu tổng hợp) để thử xuất hóa đơn.
 
-Cấu trúc: mỗi hộ một dòng, cột A = Mã căn hộ, cột B = Chủ hộ, 7 cột tiếp theo
+Cấu trúc: dòng 1 là tiêu đề, mỗi hộ một dòng, cột A = Mã căn hộ, cột B = Chủ hộ, 7 cột tiếp theo
 là các khoản phí (VNĐ). Hộ không dùng khoản nào thì để trống hoặc 0.
 
 Cách chạy:
     python tao_bang_tong_mau.py [đường_dẫn_xlsx]
+
+Kỳ thanh toán lấy từ tên file (vd bang_tong_12-2026.xlsx) hoặc --ky khi xuất.
 """
+import os
 import sys
 
 import openpyxl
@@ -34,12 +37,9 @@ def build(path):
     wb = openpyxl.Workbook()
     ws = wb.active
     ws.title = "BangTong"
-    ws["A1"], ws["B1"] = "Kỳ thanh toán", PERIOD
-    ws["A1"].font = Font(bold=True)
     headers = ["Mã căn hộ", "Chủ hộ", *FEE_COLUMNS, "Tổng"]
-    ws.append([])
     ws.append(headers)
-    head_row = 3
+    head_row = 1
     for cell in ws[head_row]:
         cell.font = Font(bold=True, color="FFFFFF")
         cell.fill = PatternFill("solid", fgColor="0B5394")
@@ -53,11 +53,28 @@ def build(path):
     ws.column_dimensions["B"].width = 20
     for c in range(3, len(headers) + 1):
         ws.column_dimensions[get_column_letter(c)].width = 13
-    ws.freeze_panes = ws.cell(head_row + 1, 3)
+    ws.freeze_panes = ws.cell(head_row + 1, 1)
     wb.save(path)
+    recalc(path)
     return path
 
 
+def recalc(path):
+    """Cho LibreOffice tính sẵn cột Tổng để mọi trình xem đều thấy số (bỏ qua nếu không có)."""
+    import shutil, subprocess, tempfile
+    soffice = shutil.which("soffice") or shutil.which("libreoffice")
+    if not soffice:
+        return
+    path = os.path.abspath(path)
+    with tempfile.TemporaryDirectory() as tmp:
+        subprocess.run([soffice, "--headless", f"-env:UserInstallation=file://{tmp}/profile",
+                        "--convert-to", "xlsx", "--outdir", tmp, path],
+                       check=False, capture_output=True, timeout=120)
+        out = os.path.join(tmp, os.path.basename(path))
+        if os.path.exists(out):
+            shutil.copyfile(out, path)
+
+
 if __name__ == "__main__":
-    out = sys.argv[1] if len(sys.argv) > 1 else "bang_tong_mau.xlsx"
+    out = sys.argv[1] if len(sys.argv) > 1 else f"bang_tong_{PERIOD.replace('/', '-')}.xlsx"
     print("Đã tạo", build(out))

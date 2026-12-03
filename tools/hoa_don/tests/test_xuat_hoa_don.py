@@ -8,7 +8,7 @@ import xuat_hoa_don as x  # noqa: E402
 
 
 def test_read_summary_skips_empty_and_zero_fees(tmp_path):
-    path = tao_bang_tong_mau.build(tmp_path / "bang.xlsx")
+    path = tao_bang_tong_mau.build(tmp_path / "bang_tong_12-2026.xlsx")
     invoices = {i.apartment: i for i in x.read_summary(path)}
     assert len(invoices) == 10
     a305 = invoices["A-305"]  # gửi xe = 0, ô tô = 0, internet trống
@@ -28,7 +28,7 @@ def test_amount_in_words():
 
 
 def test_export_pdfs(tmp_path):
-    path = tao_bang_tong_mau.build(tmp_path / "bang.xlsx")
+    path = tao_bang_tong_mau.build(tmp_path / "bang_tong_12-2026.xlsx")
     x.main([str(path), "-o", str(tmp_path / "pdf"), "--config",
             os.path.join(os.path.dirname(x.__file__), "thanh_toan.example.toml")])
     assert len(list((tmp_path / "pdf").glob("*.pdf"))) == 10
